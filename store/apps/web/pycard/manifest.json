@@ -1,0 +1,27 @@
+{
+  "id": "pycard",
+  "kind": "web",
+  "version": "1.0.0",
+  "version_code": 1,
+  "min_os": "0.8.0",
+  "category": "tools",
+  "name": {
+    "it": "PyCard",
+    "en": "PyCard",
+    "es": "PyCard",
+    "fr": "PyCard",
+    "de": "PyCard"
+  },
+  "description": {
+    "it": "IDE Python e tool didattico",
+    "en": "Tiny Python IDE and teaching tool",
+    "es": "IDE de Python y herramienta didáctica",
+    "fr": "EDI Python et outil pédagogique",
+    "de": "Tiny Python-IDE und Lehrwerkzeug"
+  },
+  "author": "you",
+  "license": "your-choice",
+  "source": "https://github.com/you/nucleo-pycard",
+  "permissions": [],
+  "requires": []
+}

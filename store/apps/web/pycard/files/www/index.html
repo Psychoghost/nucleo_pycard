@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyCard — Python IDE for NucleoOS Cardputer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/icon.png">
+
+<header>
+  <div class="appbar">
+    <h1>PyCard</h1>
+    <span class="tag">runtime: web</span>
+    <span class="tag">esp32s3</span>
+  </div>
+  <div class="status" id="status">
+    <span class="dot" id="dot"></span><span id="statusText">Python loading…</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Editor</h2>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="btnRun">Run Python</button>
+      <button class="btn" id="btnClear">Clear</button>
+      <button class="btn secondary" id="btnSave">Save</button>
+      <button class="btn secondary" id="btnLoad">Load</button>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="editor-wrap">
+      <textarea class="code" id="editor" placeholder="Type Python here…
+print("Hello, Cardputer!")"></textarea>
+    </div>
+    <div class="hint">Tip: press <b>Run</b> to execute. Python runs in this browser (Pyodide), not on the ESP32 — your Cardputer stays light.</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Output</h2>
+    </div>
+    <div class="console" id="console"></div>
+  </section>
+
+  <section class="panel" style="display:none" id="previewPanel">
+    <div class="panel-head">
+      <h2>Your Cardputer screen</h2>
+    </div>
+    <div class="screen-box" id="screenBox">
+      <img id="screenImg" alt="Cardputer screen">
+      <div id="screenEmpty">Screen preview unavailable (open this page from your Cardputer&rsquo;s IP)</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="pyodideStatus">Pyodide: not loaded</span>
+  <span>Made for NucleoOS &middot; M5Stack Cardputer (ESP32-S3)</span>
+  <span id="deviceAddr"></span>
+</footer>
+
+<script type="module" src="app.js"></script>

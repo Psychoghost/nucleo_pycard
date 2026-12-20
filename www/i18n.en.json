@@ -1,0 +1,19 @@
+{
+  "_comment": "PyCard i18n catalog — English",
+  "app.name": "PyCard",
+  "app.description": "Python IDE and teaching tool",
+  "btn.run": "Run Python",
+  "btn.clear": "Clear output",
+  "btn.save": "Save",
+  "btn.load": "Load",
+  "hint.tip": "Tip: press Run to execute. Python runs in this browser (Pyodide), not on the ESP32 — your Cardputer stays light.",
+  "status.loading": "Python loading…",
+  "status.ready": "Python ready",
+  "status.saved": "Saved to browser",
+  "status.loaded": "Loaded",
+  "lesson.1": "1 · Hello",
+  "lesson.2": "2 · Math",
+  "lesson.3": "3 · Loop",
+  "lesson.4": "4 · Function",
+  "lesson.5": "5 · List"
+}

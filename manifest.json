@@ -1,0 +1,17 @@
+{
+  "id": "pycard",
+  "name": "PyCard",
+  "version": "1.0.0",
+  "version_code": 1,
+  "min_os": "0.8.0",
+  "platforms": ["esp32s3"],
+  "description": "Tiny Python IDE and teaching tool. Write and run Python in any browser (Android, PC) served by your Cardputer.",
+  "category": "productivity",
+  "runtime": "web",
+  "web_route": "/apps/pycard",
+  "icon": "icon.svg",
+  "permissions": ["storage.app", "device.display"],
+  "handles": { "role": "editor", "extensions": ["py"] },
+  "subscribes": [],
+  "publishes": []
+}

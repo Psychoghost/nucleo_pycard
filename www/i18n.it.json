@@ -1,0 +1,19 @@
+{
+  "_comment": "PyCard i18n catalog — Italiano",
+  "app.name": "PyCard",
+  "app.description": "IDE Python e strumento didattico",
+  "btn.run": "Esegui Python",
+  "btn.clear": "Cancella output",
+  "btn.save": "Salva",
+  "btn.load": "Carica",
+  "hint.tip": "Suggerimento: premi Esegui per avviare. Python gira in questo browser (Pyodide), non sull'ESP32 — il tuo Cardputer resta leggero.",
+  "status.loading": "Caricamento Python…",
+  "status.ready": "Python pronto",
+  "status.saved": "Salvato nel browser",
+  "status.loaded": "Caricato",
+  "lesson.1": "1 · Ciao",
+  "lesson.2": "2 · Matematica",
+  "lesson.3": "3 · Ciclo",
+  "lesson.4": "4 · Funzione",
+  "lesson.5": "5 · Lista"
+}

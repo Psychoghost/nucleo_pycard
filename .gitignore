@@ -1,0 +1,12 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Signing keys (never commit private keys!)
+.nucleo/
+*.pem
+
+# OS generated files
+.DS_Store
+Thumbs.db

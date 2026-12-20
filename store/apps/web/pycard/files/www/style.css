@@ -1,0 +1,120 @@
+/* PyCard — tiny beginner-friendly Python IDE for NucleoOS Cardputer.
+   Served by the Cardputer; Python runs in your browser (Android/PC) via Pyodide.
+   Zero RAM cost on the ESP32-S3. */
+
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --accent: #38bdf8;
+  --accent-dim: #2563eb;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --ok: #22c55e;
+  --err: #ef4444;
+  --border: #334155;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+}
+
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap; justify-content: space-between;
+}
+.appbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.appbar h1 { font-size: 1rem; margin: 0; letter-spacing: 0.05em; }
+.tag { font-size: 0.72rem; background: var(--accent-dim); color: #fff;
+       padding: 2px 8px; border-radius: 999px; }
+
+.status {
+  font-size: 0.78rem; color: var(--muted); margin-left: auto;
+  white-space: nowrap;
+}
+.status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+               background: var(--err); margin-right: 6px; animation: blink 1.2s infinite; }
+.status .dot.ok { background: var(--ok); animation: none; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+main {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  main { grid-template-columns: 1.15fr 0.95fr; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex; flex-direction: column;
+}
+
+.panel-head {
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.panel-head h2 { font-size: 0.85rem; margin: 0; letter-spacing: 0.04em; }
+
+.toolbar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border); background: #0f172a; color: var(--text);
+  padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent-dim); border-color: var(--accent-dim); color: #fff; }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn.secondary { background: transparent; }
+.btn.small { padding: 5px 10px; font-size: 0.75rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.editor-wrap { flex: 1; min-height: 220px; position: relative; }
+textarea.code {
+  width: 100%; height: 100%; background: #0b0f19; color: var(--text);
+  border: none; border-radius: 8px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem; resize: none; outline: none;
+}
+textarea.code::placeholder { color: var(--muted); }
+
+.examples {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+}
+@media (max-width: 520px) { .examples { grid-template-columns: 1fr; } }
+
+.console {
+  flex: 1; background: #0b0f19; border-radius: 8px; padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem; color: #cbd5e1; overflow: auto; white-space: pre-wrap;
+  line-height: 1.45;
+}
+.console .line.ok { color: var(--ok); }
+.console .line.err { color: var(--err); }
+.console .line.in { color: var(--accent); }
+
+footer {
+  background: var(--panel); border-top: 1px solid var(--border);
+  padding: 8px 14px; font-size: 0.74rem; color: var(--muted);
+  display: flex; gap: 18px; flex-wrap: wrap;
+}
+
+/* device screen preview */
+.screen-box { width: 100%; aspect-ratio: 240/135; background: #000; border: 2px solid var(--border);
+              border-radius: 10px; overflow: hidden; display: flex; align-items: center;
+              justify-content: center; color: var(--muted); font-size: 0.75rem; }
+.screen-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.hint { font-size: 0.7rem; color: var(--muted); margin-top: 6px; }
